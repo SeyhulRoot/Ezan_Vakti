@@ -11,7 +11,7 @@
 
 | Ana Ekran (Vakitler) | Bilgi Yarışması (AI) | Soru & Cevap (AI Chat) |
 |:--------------------:|:--------------------:|:----------------------:|
-| <img src="home.png" width="250" /> | <img src="quiz.png" width="250" /> | <img src="Ai.png" width="250" /> |
+| <img src="Home.png" width="250" /> | <img src="quiz.png" width="250" /> | <img src="Ai.png" width="250" /> |
 ## ✨ Özellikler
 
 * **📍 Otomatik Konum Algılama:** Bulunduğunuz şehri `geolocator` ile otomatik tespit eder.
