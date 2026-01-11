@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'models/types.dart';
 import 'providers.dart';
+import 'services/notification_service.dart';
 import 'screens/home_screen.dart';
 import 'screens/quiz_screen.dart';
 import 'screens/qa_screen.dart';
@@ -14,6 +16,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load(fileName: ".env");
   await initializeDateFormatting('tr_TR', null);
+  await NotificationService().init();
   runApp(const ProviderScope(child: MyApp()));
 }
 
@@ -170,6 +173,15 @@ class _MainScaffoldState extends ConsumerState<MainScaffold> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<AsyncValue<PrayerData?>>(prayerTimesProvider, (previous, next) {
+      next.whenData((prayerData) {
+        if (prayerData != null) {
+          final settings = ref.read(settingsProvider);
+          ref.read(notificationServiceProvider).schedulePrayerTimes(prayerData, settings);
+        }
+      });
+    });
+
     return Scaffold(
       body: IndexedStack(
         index: _currentIndex,

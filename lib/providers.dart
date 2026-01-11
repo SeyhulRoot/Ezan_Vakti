@@ -6,12 +6,15 @@ import 'services/prayer_service.dart';
 import 'services/gemini_service.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'services/location_service.dart';
+import 'services/notification_service.dart';
 
 // --- Services ---
 final prayerServiceProvider = Provider((ref) => PrayerService());
 // TODO: Replace with actual key or environment variable
 final geminiServiceProvider = Provider((ref) => GeminiService(dotenv.env['GEMINI_API_KEY'] ?? '')); 
+
 final locationServiceProvider = Provider((ref) => LocationService());
+final notificationServiceProvider = Provider((ref) => NotificationService());
 
 // --- Settings State ---
 class SettingsNotifier extends StateNotifier<AppSettings> {
